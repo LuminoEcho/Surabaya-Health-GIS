@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Web-GIS sebaran dan aksesibilitas fasilitas kesehatan terhadap kepadatan penduduk Kota Surabaya",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
