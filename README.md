@@ -1,59 +1,87 @@
 # SIG Sebaran & Aksesibilitas Fasilitas Kesehatan Kota Surabaya
 
-Sistem informasi geografis berbasis web untuk memetakan sebaran dan aksesibilitas fasilitas kesehatan (rumah sakit, klinik, apotek) terhadap kepadatan penduduk Kota Surabaya.
+Aplikasi web untuk memetakan sebaran fasilitas kesehatan terhadap kepadatan
+penduduk Kota Surabaya, lalu memeringkat wilayah menurut kepadatan, kelangkaan
+fasilitas, dan jarak ke fasilitas terdekat. Aplikasi punya dua layar: peta
+interaktif dan dashboard analisis.
 
-## Fitur utama
+## Yang berjalan pada versi ini
 
-- **Peta interaktif** dengan choropleth kepadatan penduduk, rasio fasilitas, jarak terdekat, dan cakupan radius
-- **Analisis peringkat** wilayah berdasarkan metrik yang dipilih, dengan diagram batang dan histogram
-- **Skor prioritas** yang bobotnya dapat diubah untuk menggabungkan kepadatan, kelangkaan fasilitas, dan jarak
-- **Daftar fasilitas lengkap** dengan pencarian dan penyaringan jenis
-- **Halaman metodologi** yang menjelaskan cara setiap angka dihitung dan keterbatasannya
-- **Impor/ekspor CSV** untuk data penduduk dan fasilitas
+Peta (`#peta`):
 
-## Status data pada versi ini
+- Choropleth 31 kecamatan atau 154 kelurahan, dengan enam metrik: kepadatan
+  penduduk, fasilitas per 1.000 penduduk, jarak ke fasilitas terdekat, cakupan
+  radius 3 km, skor prioritas, dan jumlah fasilitas.
+- Pengelompokan kelas kuantil atau Jenks, 3 sampai 7 kelas.
+- Pilihan peta dasar: OpenStreetMap standar, Esri terang, Esri gelap.
+- Radius cakupan 1, 3, atau 5 km di sekitar wilayah terpilih, sakelar penanda
+  fasilitas, dan legenda.
+- Panel rincian wilayah dengan angka penyusun skor, lima fasilitas terdekat, dan
+  tautan yang membuka baris wilayah itu di dashboard.
 
-Data diambil dari OpenStreetMap pada **28 September 2026** dan tersimpan di dalam
-repositori, sehingga aplikasi dapat dijalankan tanpa jaringan.
+Dashboard (`#dashboard`):
+
+- KPI jumlah wilayah, fasilitas aktif menurut filter jenis, cakupan data
+  penduduk, dan nilai metrik terendah.
+- Peringkat wilayah sebagai grafik batang 15 besar atau tabel seluruh wilayah,
+  dengan unduh CSV.
+- Histogram sebaran nilai antarkelas dan diagram sebar kepadatan penduduk
+  terhadap rasio fasilitas.
+- Tiga slider bobot skor prioritas (kepadatan 40%, kelangkaan 35%, jarak 25%)
+  yang dinormalisasi otomatis, beserta peringkat hasilnya.
+
+Keduanya punya tema terang dan gelap, perutean lewat hash tanpa server, dan
+navigasi keyboard penuh. Tidak ada backend; halaman dan filter tinggal di
+peramban.
+
+Tiga halaman lain ada di `src/pages/` tetapi belum tersambung ke navigasi:
+`FacilitiesPage` (pencarian dan penyaringan fasilitas), `DataPage` (impor/ekspor
+CSV dan mutu data), dan `MethodologyPage`. Fungsinya sudah ditulis dan diuji di
+`src/lib/io.ts`, tetapi `src/App.tsx` hanya merutekan `peta` dan `dashboard`.
+Sebelum itu selesai, angka penduduk hanya bisa diperbarui lewat berkas di
+`data/raw/` seperti dijelaskan di bawah.
+
+## Status data
+
+Data diambil dari OpenStreetMap pada **28 September 2026** dan ikut disimpan di
+`public/data/`, jadi aplikasi dapat dijalankan tanpa jaringan.
 
 | | |
 |---|---|
-| Kecamatan | 31 (cocok dengan jumlah resmi Kota Surabaya) |
-| Kelurahan | 154 (jumlah resmi 153; selisih satu wajar untuk data komunitas) |
-| Fasilitas kesehatan | 515 — klinik 327, rumah sakit 96, apotek 57, praktik dokter 17, klinik gigi 12, laboratorium 6 |
-| Fasilitas di luar semua poligon wilayah | 40 (7,8%) — tetap disimpan, tidak dibuang diam-diam |
-| Angka penduduk | 31 kecamatan terisi (BPS, total 2.971.300 jiwa — cocok angka resmi) |
+| Kecamatan | 31, cocok dengan jumlah resmi Kota Surabaya |
+| Kelurahan | 154, sedangkan jumlah resmi 153; selisih satu wajar untuk data komunitas |
+| Fasilitas kesehatan | 515: klinik 327, rumah sakit 96, apotek 57, praktik dokter 17, klinik gigi 12, laboratorium 6 |
+| Fasilitas tanpa nama di sumber asal | 14, diberi label "(tanpa nama)" |
+| Fasilitas di luar semua poligon wilayah | 40 dari 515 (7,8%), tetap disimpan dan dilaporkan |
+| Angka penduduk | 31 kecamatan, total 2.971.300 jiwa (BPS 2025) |
 
-Dua hal yang perlu diketahui sebelum membaca angkanya:
+Sebagian fasilitas bukan berasal dari pengambilan 28 September. Snapshot itu
+tidak memuat klinik gigi dan laboratorium, jadi 31 fasilitas dari snapshot OSM
+18 September 2026 ditambahkan dan diperiksa terhadap batas wilayah: 12 klinik
+gigi, 6 laboratorium, 9 praktik dokter, 3 klinik/puskesmas, dan 1 rumah sakit.
 
-1. **Angka penduduk sudah terisi** untuk seluruh 31 kecamatan (BPS Kota Surabaya,
-   total 2.971.300 jiwa — cocok dengan jumlah resmi). Kepadatan penduduk, rasio
-   fasilitas per 1.000 penduduk, dan skor prioritas dihitung pada **tingkat
-   kecamatan**, yang juga menjadi unit analisis aplikasi. Poligon kelurahan tetap
-   dipakai untuk atribusi lokasi fasilitas dan pemeriksaan kualitas data, tetapi
-   tidak ditampilkan sebagai level analisis karena angka penduduk per kelurahan
-   tidak tersedia.
-2. **Angka apotek 57 hampir pasti jauh lebih rendah dari kenyataan.** Ini
+Tiga hal yang perlu diketahui sebelum membaca angkanya:
+
+1. Angka penduduk hanya ada sampai tingkat kecamatan. Kepadatan, rasio
+   fasilitas, dan skor prioritas dihitung pada 31 kecamatan. Di tingkat
+   kelurahan aplikasi menyembunyikan metrik yang butuh penduduk dan memberi
+   label "skor akses jarak" untuk skor yang hanya bersisa komponen jarak.
+2. Angka apotek 57 hampir pasti jauh di bawah kenyataan. Ini
    ketidaklengkapan OpenStreetMap, bukan kesalahan skrip. Bacalah sebagai
    "apotek yang sudah dipetakan di OSM", bukan "apotek yang ada".
-
-Cara mengisi angka penduduk ada di bagian [Menyiapkan data](#menyiapkan-data).
+3. 40 fasilitas tidak masuk poligon kelurahan mana pun. Lokasinya masih di
+   dalam kotak pembatas kota, jadi fasilitas itu tampil di peta dan dihitung di
+   tingkat kecamatan, tetapi tidak punya `region_id` kelurahan.
 
 ## Teknologi
 
-- React 18 + TypeScript
-- Vite (build statis, dapat di-hosting tanpa server)
-- Leaflet untuk peta
-- Overpass API (OpenStreetMap) untuk batas wilayah dan fasilitas
+React 18, TypeScript 5.6, Vite 5 (build statis), Leaflet 1.9, dan Overpass API
+untuk pengambilan data awal. Tes memakai Vitest 2.
 
 ## Memulai
 
-### Kebutuhan
-
-- Node.js 20+
-- npm 10+
-
-### Instalasi
+Kebutuhan: Node.js 20 atau lebih baru (diuji pada 24.14) dan npm 10 atau lebih
+baru (diuji pada 11.9).
 
 ```bash
 npm install
@@ -61,158 +89,170 @@ npm install
 
 ### Menyiapkan data
 
-Aplikasi membutuhkan data batas wilayah dan fasilitas. Data diambil sekali dari OpenStreetMap dan disimpan secara lokal:
+Dataset akhir sudah ada di `public/data/`. Langkah ini hanya perlu bila ingin
+mengambil data baru dari OpenStreetMap.
 
 ```bash
-# 1. Ambil batas kecamatan dan kelurahan
-npm run data:boundaries
-
-# 2. Ambil fasilitas kesehatan
-npm run data:facilities
-
-# 3. Siapkan template angka penduduk
-npm run data:population
-
-# 4. Rakit dataset akhir
-npm run data:build
-
-# 5. Validasi
-npm run data:validate
-
-# Atau jalankan sekaligus:
-npm run data:all
+npm run data:boundaries   # batas kecamatan dan kelurahan
+npm run data:facilities   # fasilitas kesehatan
+npm run data:population   # template angka penduduk
+npm run data:build        # rakit ke public/data/
+npm run data:validate     # periksa konsistensi
 ```
 
-**Catatan penting:**
+`npm run data:all` menjalankan empat perintah pertama saja, tanpa `data:validate`.
 
-- Skrip `data:population` tidak mengambil angka penduduk otomatis. Ia hanya membuat template CSV yang sudah terisi nama wilayah resmi. Angka penduduk harus diisi dari publikasi BPS dan diimpor lewat halaman Data. Nama wilayah yang kembar (Kota Surabaya punya dua kelurahan bernama **Wonorejo**) dibedakan lewat kolom `kecamatan_induk`; tanpa kolom itu barisnya ditolak sebagai ambigu, bukan dipasang ke wilayah yang salah.
-- Respons mentah Overpass disimpan di `data/raw/`, jadi menjalankan ulang skrip tidak memanggil jaringan lagi. Hapus berkas di folder itu untuk mengambil versi terbaru.
-- Bila Overpass sedang sibuk (HTTP 504), jalankan ulang perintahnya. Data tidak pernah ditebak — bila gagal, aplikasi menampilkan panduan impor manual.
+Hal yang mudah menjebak:
 
-### Verifikasi level administratif
+- `data:population` menimpa template dengan angka kosong. Skripnya menulis
+  ulang `data/templates/penduduk-template.csv` berisi nama 31 kecamatan dengan
+  kolom penduduk kosong, karena angka penduduk tidak boleh dikarang. Template
+  yang sekarang ikut tersimpan sudah terisi angka BPS 2025. Salin dulu bila
+  nilainya masih dibutuhkan.
+- Angka penduduk dibaca dari `data/raw/population-values.json`, dan folder
+  `data/raw/` dikecualikan dari git. Setelah `data:facilities` dan `data:build`,
+  aplikasi memerlukan berkas itu untuk mengisi penduduk. Tanpa berkas tersebut
+  hasil rakitan tidak berisi angka penduduk meski template CSV terisi.
+- Cache Overpass ada di `data/raw/`. Pengambilan ulang tidak memanggil
+  jaringan selama berkas cache masih ada; hapus berkasnya untuk mengambil versi
+  terbaru. Pada klon baru cache belum ada, jadi pengambilan pertama tetap
+  memanggil Overpass.
+- 31 fasilitas tambahan tidak ikut terambil ulang. Klinik gigi dan
+  laboratorium berasal dari `data/raw/facilities-supplement.json`, yang menempel
+  pada berkas mentah `data/raw/osm-facilities.json`. Tidak ada skrip yang
+  membacanya, jadi pengambilan ulang dari Overpass menghasilkan 484 fasilitas
+  tanpa dua kategori itu. Gabungkan berkasnya sendiri bila ingin kategori
+  tersebut tetap ada.
+- Kegagalan Overpass bukan alasan mengarang data. Bila HTTP 504, jalankan
+  ulang perintahnya setelah beberapa saat. Aplikasi menampilkan panduan
+  penyiapan, bukan dataset palsu.
 
-Batas wilayah diambil dari relasi OSM dengan tingkat yang **berbeda antar
-provinsi**, jadi angka ini tidak boleh disalin ke proyek lain tanpa diperiksa ulang.
-Untuk Kota Surabaya: kota = level 5, kecamatan = level 6, kelurahan = level 7.
-
-Kueri mengembalikan 1583 relasi. Yang ber-level 9 ada 1398 buah dan **bukan
-kelurahan** — namanya berbentuk "RW 01"…"RW 11", yaitu Rukun Warga. Skrip hanya
-memakai level 7, sehingga "kelurahan" tidak diam-diam berisi RW.
-
-### Menjalankan
+### Menjalankan dan membangun
 
 ```bash
-npm run dev
+npm run dev     # bawaannya http://localhost:5173/
+npm run build   # tsc --noEmit && vite build, hasil di dist/
 ```
 
-Buka alamat yang dicetak di terminal (bawaannya `http://localhost:5173/`). Bila
-port itu sedang dipakai, Vite otomatis pindah ke port berikutnya dan mencetak
-alamat yang benar.
+`dist/` dapat di-hosting sebagai berkas statis (GitHub Pages, Netlify, Vercel,
+atau server berkas biasa) karena Vite memakai path relatif.
 
-### Build produksi
+### Tes dan pemeriksaan tipe
 
 ```bash
-npm run build
+npm test            # 274 tes di 12 berkas
+npm run test:watch
+npx tsc --noEmit
 ```
 
-Hasilnya di folder `dist/` dapat di-hosting sebagai berkas statis (GitHub Pages, Netlify, Vercel, atau server file biasa).
+Tes mencakup geometri, agregasi kelurahan ke kecamatan, aksesibilitas,
+klasifikasi choropleth, skor prioritas, pemformatan angka, perutean hash,
+kontras warna tema, dan impor CSV yang tidak valid.
 
 ## Struktur proyek
 
 ```
 src/
-├── App.tsx              # Cangkang aplikasi (navigasi, tema, perutean)
-├── main.tsx             # Titik masuk
-├── types.ts             # Model data inti
+├── App.tsx                  # Cangkang aplikasi, navigasi, tema, perutean
+├── main.tsx                 # Titik masuk
+├── types.ts                 # Model data dan metadata metrik
+├── styles.css               # Seluruh gaya, token tema terang dan gelap
 ├── components/
-│   ├── MapCanvas.tsx    # Peta Leaflet dengan choropleth dan penanda
-│   ├── RegionPanel.tsx  # Panel rincian wilayah
-│   ├── FilterBar.tsx    # Baris penyaring metrik dan jenis fasilitas
-│   ├── charts.tsx       # Diagram batang, histogram, scatter
-│   ├── ui.tsx           # Komponen dasar (dialog, kartu, meter)
-│   └── icons.tsx        # Ikon SVG
+│   ├── MapCanvas.tsx        # Peta Leaflet, choropleth, penanda, radius
+│   ├── RegionPanel.tsx      # Panel rincian wilayah
+│   ├── FilterBar.tsx        # Penyaring metrik, level, jenis fasilitas
+│   ├── charts.tsx           # Diagram batang, histogram, sebar
+│   ├── ui.tsx               # Dialog, kartu, tabel, meter
+│   ├── ErrorBoundary.tsx    # Penangkap galat render
+│   └── icons.tsx            # Ikon SVG
 ├── pages/
-│   ├── MapPage.tsx      # Halaman peta
-│   ├── AnalysisPage.tsx # Halaman analisis dan peringkat
-│   ├── FacilitiesPage.tsx # Daftar fasilitas
-│   ├── DataPage.tsx     # Sumber data, mutu, impor/ekspor
-│   └── MethodologyPage.tsx # Penjelasan metode
+│   ├── MapPage.tsx          # Halaman peta (dirutekan)
+│   ├── AnalysisPage.tsx     # Halaman dashboard (dirutekan)
+│   ├── FacilitiesPage.tsx   # Daftar fasilitas, belum dirutekan
+│   ├── DataPage.tsx         # Mutu data dan impor/ekspor, belum dirutekan
+│   └── MethodologyPage.tsx  # Penjelasan metode, belum dirutekan
 ├── lib/
-│   ├── geo.ts           # Fungsi geometri (haversine, point-in-polygon, luas)
-│   ├── aggregate.ts     # Agregasi kelurahan→kecamatan
-│   ├── access.ts        # Perhitungan jarak dan cakupan
-│   ├── classify.ts      # Klasifikasi choropleth (kuantil, Jenks)
-│   ├── priority.ts      # Skor prioritas
-│   ├── palette.ts       # Palet warna (terang/gelap, kategorikal, sekuensial)
-│   ├── format.ts        # Format angka, tanggal, jarak
-│   ├── io.ts            # Impor/ekspor CSV
-│   ├── dataset.ts       # Pemuatan dataset
-│   └── metrics.ts       # Penghitung metrik utama
+│   ├── geo.ts               # Haversine, point-in-polygon, luas poligon
+│   ├── aggregate.ts         # Agregasi kelurahan ke kecamatan
+│   ├── access.ts            # Jarak dan cakupan radius
+│   ├── classify.ts          # Kuantil dan Jenks
+│   ├── priority.ts          # Skor prioritas berbobot
+│   ├── metrics.ts           # Penghitung metrik utama
+│   ├── dataset.ts           # Pemuatan dan validasi dataset
+│   ├── io.ts                # Impor/ekspor CSV dan GeoJSON
+│   ├── palette.ts           # Palet warna
+│   ├── format.ts            # Angka, tanggal, jarak
+│   ├── routes.ts            # Hash halaman dan level
+│   ├── scroll.ts            # Gulir ke dalam konten
+│   ├── theme.ts             # Nilai tema
+│   └── constants.ts         # Kota, bbox, jarak grid, versi skema
 └── store/
-    └── DataProvider.tsx # State global (data, pengaturan, metrik)
+    └── DataProvider.tsx     # State global: data, pengaturan, metrik
 
 scripts/
-├── fetch-boundaries.mjs # Ambil batas dari Overpass
-├── fetch-facilities.mjs # Ambil fasilitas dari Overpass
-├── fetch-population.mjs # Siapkan template penduduk
-├── build-data.mjs       # Rakit dataset ke public/data/
-└── validate-data.mjs    # Periksa konsistensi dan kelengkapan
+├── fetch-boundaries.mjs        # Batas dari Overpass
+├── fetch-facilities.mjs        # Fasilitas dari Overpass
+├── fetch-population.mjs        # Template penduduk
+├── build-data.mjs              # Rakit dataset ke public/data/
+├── validate-data.mjs           # Periksa konsistensi
+├── find-boundary-relation.mjs  # Cari relasi batas kota di OSM
+└── lib/                        # Pembantu bersama skrip
 
-public/data/             # Dataset akhir (dibuat oleh build-data)
+public/data/                # Dataset akhir
+data/raw/                   # Cache mentah (dikecualikan dari git)
+data/templates/             # Template CSV untuk impor
+docs/metodologi.md          # Penjelasan metode selengkapnya
 ```
 
 ## Metodologi
 
-### Ukuran yang dihitung
-
-| Metrik | Rumus | Keterangan |
-|--------|-------|------------|
+| Metrik | Rumus | Satuan |
+|---|---|---|
 | Kepadatan penduduk | penduduk ÷ luas | jiwa/km² |
-| Rasio fasilitas | (fasilitas ÷ penduduk) × 1000 | per 1.000 jiwa |
+| Rasio fasilitas | (fasilitas ÷ penduduk) × 1.000 | per 1.000 jiwa |
 | Jarak terdekat | haversine ke fasilitas terdekat | km |
-| Cakupan radius | titik grid dalam radius ÷ total titik | % |
-| Skor prioritas | kombinasi berbobot skor-z | 0–100 |
+| Cakupan radius | titik grid dalam 3 km ÷ total titik | % |
+| Skor prioritas | gabungan berbobot skor-z tiga komponen | 0 sampai 100 |
 
-### Keterbatasan
+Skor prioritas bukan keputusan otomatis. Bobotnya ditampilkan dan bisa diubah,
+dan nilai mentah penyusunnya ikut tampil agar setiap angka bisa ditelusuri.
 
-1. **Jarak garis lurus**, bukan jarak tempuh. Tidak memperhitungkan jalan, hambatan, atau moda transportasi.
-2. **Fasilitas dari OpenStreetMap** — tidak lengkap, tidak resmi, tidak memuat kapasitas atau jam buka. Jumlahnya cenderung lebih rendah dari kenyataan.
-3. **Ketiga jenis fasilitas disamakan bobotnya** — rumah sakit, klinik, dan apotek dihitung setara meski perannya berbeda.
-4. **Titik pusat per wilayah** — ukuran jarak mengasumsikan seluruh wilayah diwakili satu titik; wilayah memanjang kurang terwakili.
-5. **Cakupan berbasis sampel grid**, bukan sebaran penduduk — mendekati persentase luas, bukan persentase warga.
-6. **Angka penduduk belum diisi**, sehingga kepadatan, rasio fasilitas, dan skor prioritas belum dapat dihitung pada versi ini.
-7. **Batas wilayah dari OSM dapat berbeda tipis dari batas resmi pemerintah**, sehingga luas dan pemetaan fasilitas ke wilayah ikut berbeda tipis.
-8. **40 fasilitas (7,8%) tidak terpetakan ke wilayah mana pun** — berada di dalam kotak pembatas kota tetapi di luar semua poligon. Jumlahnya tetap dilaporkan, bukan dibuang diam-diam.
+Keterbatasan yang harus disebut bila hasilnya dipakai:
 
-Penjelasan lengkap ada di halaman Metodologi pada aplikasi dan di `docs/metodologi.md`.
+1. Jarak diukur garis lurus, bukan jarak tempuh. Jalan, hambatan, dan moda
+   transportasi tidak dihitung.
+2. Fasilitas berasal dari OpenStreetMap, jadi tidak resmi dan tidak lengkap.
+   Tidak ada data kapasitas, jam buka, atau jenis layanan.
+3. Ketiga jenis fasilitas disamakan bobotnya. Rumah sakit, klinik, dan
+   apotek dihitung setara meski perannya berbeda.
+4. Jarak dihitung dari satu titik pusat per wilayah, sehingga wilayah yang
+   memanjang kurang terwakili.
+5. Cakupan memakai sampel grid berjarak 0,5 km, jadi angkanya mendekati
+   persentase luas, bukan persentase warga.
+6. Batas wilayah dari OSM dapat berbeda tipis dari batas resmi, sehingga
+   luas dan pemetaan fasilitas ikut berbeda tipis.
+7. Angka penduduk hanya sampai kecamatan, jadi tidak ada kepadatan per
+   kelurahan dan rasio fasilitas di tingkat itu.
 
-## Pengembangan
+Penjelasan lengkap ada di `docs/metodologi.md`, termasuk verifikasi level
+administratif 5/6/7 dan perlakuan nama kelurahan kembar.
 
-### Tes unit
+## Verifikasi level administratif
 
-```bash
-npm test          # sekali jalan, 233 tes
-npm run test:watch
-```
+Tingkat relasi OSM berbeda antarprovinsi, jadi angka ini tidak boleh disalin ke
+proyek lain tanpa diperiksa ulang. Untuk Kota Surabaya: kota level 5, kecamatan
+level 6, kelurahan level 7.
 
-Tes mencakup geometri, agregasi (termasuk penelusuran fasilitas kelurahan →
-kecamatan), aksesibilitas, klasifikasi choropleth, skor prioritas, pemformatan
-angka, dan impor CSV yang tidak valid.
+Kueri mengembalikan 1583 relasi. Sebanyak 1398 berlevel 9 dan bukan kelurahan:
+namanya berbentuk "RW 01" sampai "RW 11", yaitu Rukun Warga. Skrip hanya memakai
+level 7, jadi kolom kelurahan tidak diam-diam berisi RW.
 
-### Pemeriksaan tipe
+## Lisensi dan atribusi
 
-```bash
-npx tsc --noEmit
-```
+- Batas wilayah dan fasilitas: © kontributor OpenStreetMap, ODbL 1.0.
+- Angka penduduk: BPS Kota Surabaya, tahun 2025.
 
-## Lisensi data
-
-- **Batas wilayah dan fasilitas**: © OpenStreetMap contributors, lisensi ODbL 1.0
-- **Angka penduduk**: BPS Kota Surabaya (perlu diimpor manual)
-
-## Atribusi
-
-Bila menggunakan hasil dari aplikasi ini, cantumkan:
+Bila memakai hasil dari aplikasi ini, cantumkan:
 
 > Data peta berasal dari © kontributor OpenStreetMap, berlisensi ODbL 1.0.
 
