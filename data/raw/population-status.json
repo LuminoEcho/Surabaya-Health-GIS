@@ -1,0 +1,9 @@
+{
+  "accessed_at": "2026-09-28",
+  "city": "Kota Surabaya",
+  "autoParsed": false,
+  "reason": "Angka penduduk 31 kecamatan telah diisi dari BPS Kota Surabaya (2025), total 2.971.300 jiwa — cocok dengan jumlah resmi. Diisi lewat data/raw/population-values.json (dibaca data:build); templat data/templates/penduduk-template.csv juga sudah terisi.",
+  "templatePath": "data/templates/penduduk-template.csv",
+  "kecamatanWaiting": [],
+  "problems": []
+}
