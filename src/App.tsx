@@ -203,7 +203,9 @@ function Shell() {
                 </span>
               </div>
               <div className="sidebar-foot__line sidebar-foot__line--muted">
-                {data.isDemo ? 'Data contoh (bukan angka nyata)' : 'OpenStreetMap & BPS'}
+                {data.isDemo
+                  ? 'Data contoh (bukan angka nyata)'
+                  : 'Peta & fasilitas: © kontributor OpenStreetMap, ODbL 1.0. Penduduk: BPS 2025.'}
               </div>
             </>
           ) : (
