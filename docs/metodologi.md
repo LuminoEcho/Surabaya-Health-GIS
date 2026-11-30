@@ -266,7 +266,7 @@ npm run data:facilities   # fasilitas dari OSM
 npm run data:population   # template penduduk (angka diisi manual)
 npm run data:build        # rakit dataset akhir
 npm run data:validate     # periksa konsistensi dan kelengkapan
-npm test                  # 184 tes unit
+npm test                  # 274 tes unit
 ```
 
 Respons mentah Overpass disimpan di `data/raw/` sehingga setiap angka dapat
@@ -291,7 +291,16 @@ Bila hasil aplikasi ini dipakai dalam tulisan akademis, cantumkan:
 > Overpass API.
 
 Sertakan juga daftar jenis fasilitas yang dipakai pada filter saat ekspor, dan
-sebutkan bahwa aksesibilitas dihitung berdasarkan jarak garis lurus.
+sebutkan bahwa aksesibilitas dihitung berdasarkan jarak garis lurus. Dua hal
+terakhir tidak diwajibkan lisensi, tetapi tanpa keduanya angkanya tidak dapat
+direproduksi.
 
-Atribusi OpenStreetMap bersifat **wajib** menurut lisensi ODbL 1.0 dan juga
-ditampilkan di dalam aplikasi, bukan hanya di dokumentasi ini.
+Atribusi OpenStreetMap wajib menurut ODbL 1.0. Di aplikasi, atribusi tampil di
+sudut peta lewat kendali atribusi Leaflet, bersama atribusi ubin peta dasar.
+Halaman Metodologi di dalam aplikasi memuat keterangan yang sama, tetapi halaman
+itu belum tersambung ke navigasi pada versi ini.
+
+Bila yang disebarkan bukan hasil turunan melainkan berkas datanya sendiri
+(`public/data/*.geojson`), ODbL 4.2 mewajibkan salinan lisensi atau tautannya
+(https://opendatacommons.org/licenses/odbl/1-0/) ikut bersama berkas, dan
+turunan basis data itu tetap berlisensi ODbL.
