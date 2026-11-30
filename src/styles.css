@@ -547,7 +547,9 @@ code {
 }
 
 .sidebar-foot__line--muted {
+  display: block;
   font-size: var(--text-2xs);
+  line-height: 1.5;
   color: var(--ui-sidebar-text-muted);
 }
 
