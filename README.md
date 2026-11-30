@@ -247,13 +247,43 @@ Kueri mengembalikan 1583 relasi. Sebanyak 1398 berlevel 9 dan bukan kelurahan:
 namanya berbentuk "RW 01" sampai "RW 11", yaitu Rukun Warga. Skrip hanya memakai
 level 7, jadi kolom kelurahan tidak diam-diam berisi RW.
 
-## Lisensi dan atribusi
+## Lisensi
 
-- Batas wilayah dan fasilitas: © kontributor OpenStreetMap, ODbL 1.0.
-- Angka penduduk: BPS Kota Surabaya, tahun 2025.
+Kode aplikasi berlisensi MIT, lihat `LICENSE`. Lisensi ini tidak berlaku untuk
+berkas data.
 
-Bila memakai hasil dari aplikasi ini, cantumkan:
+Hak cipta kode dipegang bersama LuminoEcho dan Frederickus Juan Albert Saputra
+([@jujushessh](https://github.com/jujushessh)).
 
-> Data peta berasal dari © kontributor OpenStreetMap, berlisensi ODbL 1.0.
+Proyek ini tugas kelompok. Versi awalnya dirilis di
+[jujushessh/Surabaya-health-GIS](https://github.com/jujushessh/Surabaya-health-GIS)
+pada 29 September 2026, dan repositori ini dibuat 30 November 2026 karena akses
+ke repositori itu hilang. Sembilan commit pertama di sini memuat ulang snapshot
+29 September tersebut sebagai titik awal, bukan melanjutkan riwayat git lamanya.
 
-Sertakan juga tanggal akses dan daftar jenis fasilitas yang dipakai pada filter.
+Pekerjaan yang ditambahkan setelah snapshot itu: 31 fasilitas pelengkap (klinik
+gigi dan laboratorium dari snapshot 18 September), angka penduduk BPS 2025 untuk
+31 kecamatan, perluasan peta dan dashboard, serta berkas lisensi ini.
+
+Berkas di `public/data/`, `data/raw/`, dan `data/templates/` adalah basis data
+turunan OpenStreetMap dan tetap berlisensi ODbL 1.0. Berkas angka penduduk
+berasal dari BPS Kota Surabaya dan mengikuti ketentuan penggunaan BPS.
+
+## Sitasi dan atribusi
+
+Kalau angka, peta, atau tabel dari aplikasi ini dipakai di laporan atau
+publikasi, cantumkan:
+
+> Data peta dan fasilitas berasal dari © kontributor OpenStreetMap, berlisensi
+> ODbL 1.0, diakses 28 September 2026 melalui Overpass API. Aksesibilitas
+> dihitung berdasarkan jarak garis lurus.
+
+Sebutkan juga jenis fasilitas yang aktif pada filter saat angka diambil, karena
+filter mengubah jumlah fasilitas yang dihitung, dan sumber angka penduduk
+beserta tahunnya (BPS Kota Surabaya, 2025). Kedua hal itu tidak diwajibkan
+lisensi, tetapi tanpa keduanya angkanya tidak dapat direproduksi.
+
+Kalau yang disebarkan bukan hasil turunannya melainkan berkas datanya sendiri
+(`public/data/*.geojson`), ODbL 4.2 mewajibkan salinan lisensi atau tautannya
+(https://opendatacommons.org/licenses/odbl/1-0/) ikut bersama berkas, dan
+turunan basis data itu tetap berlisensi ODbL.
