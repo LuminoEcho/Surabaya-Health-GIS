@@ -21,3 +21,9 @@ data/raw/*
 .agents/
 .gemini/
 *.log
+
+# Local agent folders and logs
+.agents/
+.gemini/
+*.log
+
