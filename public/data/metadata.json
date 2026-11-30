@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-11-17T04:53:51.000Z",
+  "city": {
+    "name": "Kota Surabaya",
+    "bbox": {
+      "minLat": -7.4,
+      "maxLat": -7.13,
+      "minLon": 112.55,
+      "maxLon": 112.95
+    }
+  },
+  "counts": {
+    "kecamatan": 31,
+    "kelurahan": 154,
+    "facilities": 515,
+    "populationApplied": 31
+  },
+  "datasets": [
+    {
+      "id": "boundaries",
+      "title": "Batas wilayah administratif",
+      "source": "OpenStreetMap via Overpass API",
+      "url": "https://www.openstreetmap.org",
+      "license": "ODbL 1.0 — © OpenStreetMap contributors",
+      "accessedAt": "2026-09-28",
+      "recordCount": 185,
+      "notes": [
+        "31 kecamatan, 154 kelurahan"
+      ],
+      "limitations": [
+        "Batas dipetakan komunitas OpenStreetMap dan dapat berbeda sedikit dari batas resmi pemerintah.",
+        "Luas dihitung dari poligon pada bola; nilai resmi bila tersedia disertakan sebagai pembanding.",
+        "Hubungan kelurahan ke kecamatan ditentukan lewat uji ruang, bukan dari tag OpenStreetMap."
+      ]
+    },
+    {
+      "id": "facilities",
+      "title": "Fasilitas kesehatan",
+      "source": "OpenStreetMap via Overpass API",
+      "url": "https://www.openstreetmap.org",
+      "license": "ODbL 1.0 — © OpenStreetMap contributors",
+      "accessedAt": "2026-09-28",
+      "recordCount": 515,
+      "notes": [
+        "Jenis: rumah sakit, klinik/puskesmas, apotek, praktik dokter, klinik gigi, laboratorium, pos kesehatan",
+        "14 fasilitas tidak memiliki nama di sumber asal",
+        "31 fasilitas dari dataset A1 (snapshot OSM 18 September 2026) ditambahkan karena tidak ada pada snapshot repositori ini — lihat data/raw/facilities-supplement.json"
+      ],
+      "limitations": [
+        "DATA KOMUNITAS, BUKAN DATA RESMI. OpenStreetMap tidak menjamin kelengkapan maupun ketepatan.",
+        "Fasilitas yang belum dipetakan di OpenStreetMap tidak muncul, sehingga jumlahnya cenderung lebih rendah dari kenyataan.",
+        "Tidak ada informasi kapasitas, jam operasional, atau jenis layanan."
+      ]
+    },
+    {
+      "id": "population",
+      "title": "Jumlah penduduk dan luas wilayah",
+      "source": "BPS Kota Surabaya — jumlah penduduk menurut kecamatan",
+      "url": "https://surabayakota.bps.go.id",
+      "license": "Data BPS — mengikuti ketentuan penggunaan BPS",
+      "accessedAt": "2025",
+      "recordCount": 31,
+      "notes": [
+        "31 kecamatan, total 2.971.300 jiwa — cocok dengan jumlah resmi BPS Kota Surabaya.",
+        "Diisi lewat data/raw/population-values.json saat perakitan dataset (tahun 2025)."
+      ],
+      "limitations": [
+        "Angka tingkat kecamatan; distribusi antar kelurahan dalam satu kecamatan tidak tersedia."
+      ]
+    }
+  ],
+  "quality": {
+    "facilitiesTotal": 515,
+    "facilitiesWithoutName": 14,
+    "facilitiesOutsideBoundary": 0,
+    "facilitiesUnassignedToKelurahan": 40,
+    "regionsWithPopulation": 31,
+    "regionsTotal": 185,
+    "regionsWithAreaMismatch": 0
+  }
+}
