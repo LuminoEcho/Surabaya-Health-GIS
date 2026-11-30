@@ -58,6 +58,7 @@ function pageFromHash(): PageId {
   const raw = window.location.hash.replace(/^#\/?/, '').split('?')[0];
   if (raw === 'dashboard' || raw === 'analisis') return 'dashboard';
   return 'peta';
+}
 
 export function App() {
   return (
