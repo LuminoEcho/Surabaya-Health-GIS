@@ -69,25 +69,24 @@ export const LIGHT: ModeColors = {
     '#b91c1c', // 8 merah
   ],
   /*
-   * Rampa dimulai dari biru yang cukup gelap. Kelas terendah sebelumnya
-   * #cde2fb (1,3:1 terhadap putih) sehingga hilang di atas peta dasar terang.
-   * Dengan titik awal #1c5cab dan isian 0,92, kelas terendah tetap ≥3:1
-   * terhadap putih maupun laut pada peta dasar.
+   * Rampa hangat cerah berurutan (kuning → jingga → merah koral): terang di
+   * seluruh rentang dan bergeser warna serta kecerahan agar tiap kelas mudah
+   * dibedakan di atas peta dasar terang.
    */
   sequential: [
-    '#1c5cab',
-    '#1a58a5',
-    '#18549f',
-    '#184f95',
-    '#164b8f',
-    '#144789',
-    '#124383',
-    '#103f7d',
-    '#0f3a70',
-    '#0d366b',
-    '#0b315f',
-    '#092b53',
-    '#061f3f',
+    '#fde047',
+    '#fcd13a',
+    '#fbbe2d',
+    '#f9a825',
+    '#f89220',
+    '#f77b1d',
+    '#f4621f',
+    '#ef4d23',
+    '#e83928',
+    '#df292c',
+    '#cf202e',
+    '#be1830',
+    '#a81231',
   ],
 };
 
