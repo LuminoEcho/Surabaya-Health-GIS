@@ -274,9 +274,8 @@ export function MapPage() {
           className="filterbar__toggle"
           aria-expanded={controlsOpen}
           aria-controls={controlsId}
-          aria-label={`Kontrol peta: ${
-            coverageRadius === null ? 'radius mati' : `radius ${coverageRadius} km`
-          }, ${controlsOpen ? 'tutup' : 'buka'}`}
+          aria-label={`Kontrol peta: ${coverageRadius === null ? 'radius mati' : `radius ${coverageRadius} km`
+            }, ${controlsOpen ? 'tutup' : 'buka'}`}
           onClick={() => setControlsOpen((value) => !value)}
         >
           <span>Kontrol peta</span>
@@ -329,21 +328,6 @@ export function MapPage() {
             </div>
 
             <div className="filterbar__group">
-              <span className="filterbar__label">Kelas peta</span>
-              <div className="segmented" role="group" aria-label="Metode pengelompokan kelas">
-                {CLASS_METHODS.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    className="segmented__option"
-                    aria-pressed={settings.classMethod === option.id}
-                    title={option.hint}
-                    onClick={() => actions.update({ classMethod: option.id })}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
               <label className="filterbar__label" htmlFor="class-count" style={{ marginLeft: 4 }}>
                 Jumlah
               </label>
@@ -389,9 +373,8 @@ export function MapPage() {
       </div>
 
       <div
-        className={`map-layout${
-          selectedRegion ? ' map-layout--panel-open' : ' map-layout--panel-hidden'
-        }`}
+        className={`map-layout${selectedRegion ? ' map-layout--panel-open' : ' map-layout--panel-hidden'
+          }`}
       >
         <div className="map-pane">
           <MapCanvas
